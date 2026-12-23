@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stats Soccer</title>
+<meta name="description" content="Dashboards de datos de futbol.">
+<meta name="theme-color" content="#ffd21f">
+<meta property="og:title" content="Stats Soccer">
+<meta property="og:description" content="Dashboards de datos de futbol.">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="home">
+<header class="mast">
+ <h1 class="mark"><span>Stats</span><span>Soccer</span></h1>
+ <p>Dashboards de datos de futbol.</p>
+</header>
+<main class="feed">
+
+ <!-- Cada post es un <article>. El más nuevo va arriba. -->
+ <article class="post">
+  <header>
+   <time datetime="2026-12-23">23 de diciembre de 2026</time>
+   <h2><a href="/liga-mx-ultimos-20-anos/#titulos">Liga MX últimos 20 años</a></h2>
+   <p>Los títulos de cada club, torneo por torneo, del Apertura 2006 al Apertura 2026.</p>
+  </header>
+  <div class="live">
+   <iframe src="/liga-mx-ultimos-20-anos/?feed" title="Vista previa: Liga MX últimos 20 años" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+   <a href="/liga-mx-ultimos-20-anos/#titulos" tabindex="-1" aria-hidden="true"></a>
+  </div>
+  <a class="open" href="/liga-mx-ultimos-20-anos/#titulos">Abrir dashboard</a>
+ </article>
+
+</main>
+<script>
+// Ajusta cada vista previa a la altura de su contenido.
+document.querySelectorAll('.live iframe').forEach((f) => {
+  const fit = () => {
+    const b = f.contentDocument && f.contentDocument.querySelector('.dash');
+    if (!b) return;
+    new ResizeObserver(() => { const h = Math.ceil(b.getBoundingClientRect().height); if (h > 200) f.style.height = h + 'px'; }).observe(b);
+  };
+  f.addEventListener('load', fit);
+  if (f.contentDocument && f.contentDocument.readyState === 'complete') fit();
+});
+</script>
+</body>
+</html>

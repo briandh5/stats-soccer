@@ -1,0 +1,39 @@
+@font-face{font-family:Anybody;src:url(/assets/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Barlow;src:url(/assets/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/assets/barlow-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--navy:#0b1458;--gold:#ffd21f;--chalk:#f3f5fc;--slate:#4a5388;--blue:#1d3bd6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--chalk);color:var(--navy);font-family:Barlow,system-ui,sans-serif;font-size:18px;line-height:1.45}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.mast{background:var(--gold);padding:22px 20px 20px}
+.mark,.post h2,.page h1,.bar a{font-family:Anybody,system-ui,sans-serif}
+.mark{margin:0;font-weight:900;font-stretch:150%;font-size:clamp(38px,12.4vw,64px);line-height:.88;letter-spacing:-.02em}
+.mark span{display:block}
+.mast p{margin:14px 0 0;max-width:34ch}
+.feed{padding:32px 0 64px;max-width:600px;margin:0 auto}
+.post+.post{margin-top:64px}
+.post header{padding:0 20px 16px}
+.post time{color:var(--slate);font-size:15px}
+.post h2,.page h1{margin:4px 0 8px;font-weight:800;font-stretch:112%;font-size:clamp(28px,7.6vw,38px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.post h2 a{text-decoration:none}
+.post p{margin:0;max-width:52ch}
+.live{position:relative;margin:0 10px}
+.live iframe{display:block;width:100%;height:820px;border:0;border-radius:18px;background:#0c1a8a}
+.live a{position:absolute;inset:0;border-radius:18px}
+.open{display:block;margin:14px 10px 0;padding:14px 20px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;text-align:center;text-decoration:none}
+.open:hover{background:var(--blue)}
+.bar{background:var(--gold);padding:12px 20px}
+.bar a{display:inline-block;font-weight:900;font-stretch:150%;font-size:20px;line-height:1.2;letter-spacing:-.02em;text-decoration:none}
+.page{max-width:600px;margin:0 auto;padding:24px 0 48px}
+.page>header{padding:0 20px 18px}
+.page>header p{margin:0}
+.page .dash{padding:0 10px}
+.err{margin:0 20px;padding:14px 16px;border-radius:12px;background:#fff}
+@media (min-width:960px){
+ .home{display:grid;grid-template-columns:minmax(320px,38vw) 1fr}
+ .home .mast{position:sticky;top:0;height:100vh;padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between}
+ .home .mark{font-size:clamp(44px,4.9vw,92px)}
+ .home .feed{width:100%;padding-top:48px}
+}
