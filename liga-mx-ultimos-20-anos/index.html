@@ -79,7 +79,7 @@
 .rq .row .vl{width:54px;text-align:right;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
 .rq .src{font-size:11px;color:rgba(255,255,255,.6);margin-top:12px;line-height:1.35}
 </style>
-<style>.rq .ban{display:flex;align-items:center;gap:8px;min-height:34px;margin:0 0 8px;padding:6px 10px;border-radius:10px;background:rgba(255,210,31,.14);border:1px solid rgba(255,210,31,.55);font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}.rq .ban.pop{animation:bpop .55s cubic-bezier(.2,1.4,.4,1)}.rq .ban .tr{color:#ffd21f}@keyframes bpop{0%{transform:translateY(8px) scale(.94);opacity:.2}60%{transform:translateY(-3px) scale(1.04);opacity:1}100%{transform:none}}.tabs{display:flex;gap:8px;max-width:560px;margin:0 auto 10px;font-family:system-ui,sans-serif}.tabs button{flex:1;height:40px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:#e9ecf7;color:#0c1a8a;font-weight:700;font-size:14px;cursor:pointer}.tabs button.on{background:#0c1a8a;color:#fff;border-color:#0c1a8a}</style>
+<style>.rq .dl .who{margin-right:12px}.rq .ban{display:flex;align-items:center;gap:8px;min-height:34px;margin:0 0 8px;padding:6px 10px;border-radius:10px;background:rgba(255,210,31,.14);border:1px solid rgba(255,210,31,.55);font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}.rq .ban.pop{animation:bpop .55s cubic-bezier(.2,1.4,.4,1)}.rq .ban .tr{color:#ffd21f}@keyframes bpop{0%{transform:translateY(8px) scale(.94);opacity:.2}60%{transform:translateY(-3px) scale(1.04);opacity:1}100%{transform:none}}.tabs{display:flex;gap:8px;max-width:560px;margin:0 auto 10px;font-family:system-ui,sans-serif}.tabs button{flex:1;height:40px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:#e9ecf7;color:#0c1a8a;font-weight:700;font-size:14px;cursor:pointer}.tabs button.on{background:#0c1a8a;color:#fff;border-color:#0c1a8a}</style>
 <div class="tabs" id="tabs"><button data-v="1" class="on">Carrera de fases</button><button data-v="2">Carrera de títulos</button></div>
 <div class="rq" id="rq" data-source="clubes carrera logos">
 <div class="ttl"><div class="t1">Carrera de la liga</div><div class="t2" id="cur">&nbsp;</div></div>
@@ -103,7 +103,7 @@
 <div class="chart"><svg id="svg2" viewBox="0 0 420 720" preserveAspectRatio="xMidYMid meet"></svg></div>
 <div id="ban3" class="ban" style="margin:10px 0 8px;min-height:50px"></div>
 <div class="tbw" id="tbw2"></div>
-<div class="src">Posición = campeonatos de liga totales (torneos cortos y torneos largos desde 1943; sin Copa ni Concacaf). Cada club arranca con los títulos que tenía antes del Apertura 2006 y suma los que ganó de 2006 a 2026. Empates: se respeta el orden de la tabla histórica actual de Wikipedia. Solo aparecen los 18 clubes con al menos un título; los que nunca han ganado liga no se muestran.</div>
+<div class="src">Posición = campeonatos de liga totales (torneos cortos y torneos largos desde 1943; sin Copa ni Concacaf). Cada club arranca con los títulos que tenía antes del Apertura 2006 y suma los que ganó de 2006 a 2026. Empates: los clubes con los mismos títulos comparten el puesto más alto y el siguiente salta los lugares ocupados (1, 1, 3). Solo aparecen los 18 clubes con al menos un título; los que nunca han ganado liga no se muestran.</div>
 </div>
 <script>
 dash.calc('carrera',{inputs:['clubes'],title:'Carrera por torneo',description:'Posición, fase y puntaje acumulado de cada equipo tras cada torneo',fn:(clubes)=>{
@@ -292,7 +292,7 @@ dash.calc('titulos',{inputs:['clubes'],title:'Carrera por títulos',description:
   const list=ORD.slice().sort((a,b)=>cnt[b]-cnt[a]||LAST[a]-LAST[b]||ORD.indexOf(a)-ORD.indexOf(b));
   const grp={};list.forEach((n,i)=>{(grp[cnt[n]]=grp[cnt[n]]||[]).push(i+1)});
   list.forEach((n,i)=>{const r=o?by[n]&&by[n][o]:null;const G=grp[cnt[n]];
-   out.push({paso:paso,torneo:t,club:n,titulos:cnt[n],gano:r&&+r.nivel===5?1:0,jugo:r?1:0,nivel:r?+r.nivel:null,fase:r?r.fase:'',posicion:r?+r.posicion_general:null,rank:i+1,pos:G.reduce((a,b)=>a+b,0)/G.length,rkc:G[0]})});
+   out.push({paso:paso,torneo:t,club:n,titulos:cnt[n],gano:r&&+r.nivel===5?1:0,jugo:r?1:0,nivel:r?+r.nivel:null,fase:r?r.fase:'',posicion:r?+r.posicion_general:null,rank:i+1,pos:G[0],rkc:G[0]})});
  };
  emit(0,'Antes de 2006',0);
  tor.forEach(([o,t],i)=>{ORD.forEach(n=>{const r=by[n]&&by[n][o];if(r&&+r.nivel===5){cnt[n]++;LAST[n]=TM[o]}});emit(i+1,t,o)});
@@ -378,13 +378,12 @@ function detail(k){
   if(ch.length)add('Campeón',ch.map(t=>who(t,' · título '+t.a[k].titulos)));else add('Resultado',[txt('Torneo suspendido por la pandemia: no hubo campeón.')]);
   if(sb.length)add('Subcampeón',sb.map(t=>who(t)));
  }
- add('Líder',top.slice(0,1).map(t=>who(t,' · '+t.a[k].titulos)));
+ {const ld=top.filter(t=>+t.a[k].rkc===1);add(ld.length>1?'Líderes':'Líder',ld.map(t=>who(t,' · '+t.a[k].titulos)))}
  add('Top 3',[txt(top.slice(0,3).map(t=>t.club+' '+t.a[k].titulos).join(' · '))]);
  const c=S.chiv.a[k],p=k>0?S.chiv.a[k-1]:null,cv=$('chv2');
- let m='Chivas: '+c.titulos+' títulos · puesto '+c.rank;
+ let m='Chivas: '+c.titulos+' títulos · puesto '+c.rkc;
  if(k>0&&+c.gano)m+=' · ¡título '+c.titulos+'!';
- if(p&&+p.rank!==+c.rank){const ot=top.find(t=>t.club!=='Chivas'&&g(t,k)===+p.rank&&+p.rank>+c.rank)||top.find(t=>t.club!=='Chivas'&&g(t,k)===+p.rank);
-   m+=(+c.rank>+p.rank?' · baja del '+p.rank+'º al '+c.rank+'º':' · sube del '+p.rank+'º al '+c.rank+'º')}
+ if(p&&+p.rkc!==+c.rkc)m+=(+c.rkc>+p.rkc?' · baja del ':' · sube del ')+p.rkc+'º al '+c.rkc+'º';
  cv.textContent=m;
  const kids=$('tl2').children;for(let i=0;i<kids.length;i++){kids[i].classList.toggle('r',i<=k);kids[i].classList.toggle('cur',i===k)}
  $('pp2').textContent=(playing?'❚❚':(P>=S.N-1?'↻':'▶'));
@@ -436,7 +435,7 @@ function frame(dt,force){
  });
  {const bk=f>=.45&&k<S.N-1?k+1:k;if(bk!==S._bk){S._bk=bk;banner(bk)}}
  const gs=[];S.list.forEach(t=>{let G=gs.find(g=>Math.abs(g[0]._k-t._k)<.02);if(G)G.push(t);else gs.push([t])});
- gs.forEach(G=>{G.sort((a,b)=>a.a[idx].rank-b.a[idx].rank);G.forEach((t,i)=>{const R=t.club==='Chivas'||focus===t.club?13:10.5;const off=(i-(G.length-1)/2)*(2*R+1);t.h.attr('transform','translate('+(t._x+off)+','+t._y+')')})});
+ gs.forEach(G=>{G.sort((a,b)=>a.a[idx].rank-b.a[idx].rank);const sh=Math.max(0,ML+8-(G[0]._x-(G.length-1)/2*22));G.forEach((t,i)=>{const R=t.club==='Chivas'||focus===t.club?13:10.5;const off=(i-(G.length-1)/2)*(2*R+1);t.h.attr('transform','translate('+(t._x+off+sh)+','+t._y+')')})});
 }
 function loop(ts){const dt=lastT?Math.min(.1,(ts-lastT)/1000):0;lastT=ts;frame(dt,false);requestAnimationFrame(loop)}
 function ui(){
